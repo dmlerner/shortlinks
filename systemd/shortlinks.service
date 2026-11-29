@@ -1,0 +1,10 @@
+[Unit]
+Description=d/ short-link server (prefix matching; proxied by the tailnet node d)
+
+[Service]
+ExecStart=%h/gdrive/life/devtools/shortlinks/venv/bin/python %h/gdrive/life/devtools/shortlinks/shortlinks.py 8380
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

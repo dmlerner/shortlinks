@@ -1,0 +1,18 @@
+# d/ short links: only the exceptions. Every page the desktop exposes with `tailscale serve` gets a
+# link on its own (named after its path or its systemd unit), so a new service needs no line here.
+#
+# name  target  title   an alias or a local file. It replaces a discovered link with the same name
+#                       or one whose URL it points into (todo below replaces magic-todo).
+#                       A target starting with http(s):// is a redirect; anything else is a local
+#                       file served as is.
+# -name                 hides a discovered link.
+#
+# Typing any unique prefix of a name works (d/p -> piano); an ambiguous prefix shows the matches.
+# Edits apply on the next request: no restart needed.
+
+todo   https://desktop.example.ts.net:8445/                 Magic to-do
+chat   https://desktop.example.ts.net:8445/chat             Magic to-do: chat with Claude
+piano  https://desktop.example.ts.net:8446/tablet           Piano practice
+dash   ~/.local/share/activity-dashboard/site/index.html      Activity dashboard
+homeassistant  http://desktop.example.ts.net:8123/  Home Assistant
+ha             http://desktop.example.ts.net:8123/  Home Assistant

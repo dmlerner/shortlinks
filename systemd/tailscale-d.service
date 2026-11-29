@@ -1,0 +1,15 @@
+[Unit]
+Description=Tailscale node "d" (userspace, short links like http://d/todo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Static binary from the tailscale snap, run outside the snap as this user. Userspace networking:
+# no TUN, so it doesn't touch the desktop's own tailscale0 node; it only accepts tailnet traffic
+# for `tailscale serve` on this node.
+ExecStart=/snap/tailscale/current/bin/tailscaled --tun=userspace-networking --statedir=%h/.local/share/tailscale-d --socket=%t/tailscale-d.sock --port=0 --no-logs-no-support
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
