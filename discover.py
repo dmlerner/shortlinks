@@ -49,7 +49,9 @@ def exposed_from_serve(serve: dict, port_units: dict[int, str]) -> list[Exposed]
             name = (seg or unit.removesuffix(".service") or f"port{port}").lower()
             if name in out:
                 name = f"{name}-{port}"
-            out[name] = Exposed(name, origin + path, backend, unit)
+            # Trailing slash: tailscale serves /x and /x/ alike, but at /x a page's relative
+            # URLs (data.js, api/...) resolve against the root and 404 (todo 1njf).
+            out[name] = Exposed(name, origin + path.rstrip("/") + "/", backend, unit)
     return list(out.values())
 
 

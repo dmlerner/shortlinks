@@ -16,3 +16,7 @@ piano  https://desktop.example.ts.net:8446/tablet           Piano practice
 dash   ~/.local/share/activity-dashboard/site/index.html      Activity dashboard
 homeassistant  http://desktop.example.ts.net:8123/  Home Assistant
 ha             http://desktop.example.ts.net:8123/  Home Assistant
+books          https://desktop.example.ts.net:13444/  Audiobooks: player and remote (booksync)
+power  http://desktop.example.ts.net:3000/d/plug-power  Power meters (Grafana plug-power)
+computer  http://desktop.example.ts.net:3000/d/hdd-temps?kiosk&hideLogo=true  Computer temperatures & fans (Grafana)
+plex      http://desktop.example.ts.net:32400/web/index.html#!/  Plex

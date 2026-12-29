@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# dlink PATH...: print the tailnet link (http://d/files/...) for files under life/, the form to give
+# Alex instead of a bare path (served by shortlinks.py; README "Files"). Exit 1 if a path isn't
+# under life/ or doesn't exist.
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+exec python3 -I -c '
+import sys
+sys.path.insert(0, sys.argv[1])
+from shortlinks import file_url, life_file, LIFE
+rc = 0
+for a in sys.argv[2:]:
+    try:
+        url = file_url(a)
+    except ValueError:
+        print(f"dlink: not under {LIFE}: {a}", file=sys.stderr); rc = 1; continue
+    if life_file(url.split("/files/", 1)[1]) is None:
+        print(f"dlink: no such file: {a}", file=sys.stderr); rc = 1; continue
+    print(url)
+sys.exit(rc)
+' "$here" "$@"
